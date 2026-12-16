@@ -77,9 +77,17 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("theme")
+        const theme = saved === "light" ? "light" : "dark"
+        document.documentElement.classList.toggle("dark", theme === "dark")
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Adrián del Moral Martín" />
@@ -159,7 +167,7 @@ const structuredData = {
     </script>
     <style is:global>
       :root {
-        color-scheme: light dark;
+        color-scheme: dark;
         --pastel-violet: #c4b5fd;
         --pastel-lavender: #ddd6fe;
         --pastel-lilac: #e9d5ff;
@@ -258,13 +266,6 @@ const structuredData = {
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       }
 
-      @media (prefers-color-scheme: dark) {
-        body {
-          background:
-            linear-gradient(180deg, #21153d 0, #17102a 36rem, #130d24 100%);
-          color: rgb(255 255 255 / 0.94);
-        }
-      }
       .dark body {
         background:
           linear-gradient(180deg, #21153d 0, #17102a 36rem, #130d24 100%);
