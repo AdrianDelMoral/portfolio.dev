@@ -1,139 +1,52 @@
 ---
 import SunIcon from "./icons/Sun.astro"
 import MoonIcon from "./icons/Moon.astro"
-import SystemIcon from "./icons/System.astro"
-
-const THEMES = [
-  { value: "light", label: "Claro" },
-  { value: "dark", label: "Oscuro" },
-  { value: "system", label: "Sistema" },
-]
 ---
 
-<div class="relative ml-1 mr-1">
-  <button
-    transition:persist
-    id="theme-toggle-btn"
-    class="appearance-none border-none flex hover:scale-125 transition"
-    aria-haspopup="menu"
-    aria-expanded="false"
-    aria-label="Elige el tema"
-  >
-    <span class="sr-only">Elige el tema</span>
-    <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
-    <MoonIcon
-      id="dark"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
-    <SystemIcon
-      id="system"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
-  </button>
-  <div
-    transition:persist
-    id="themes-menu"
-    class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
-  >
-    <ul>
-      {
-        THEMES.map((theme) => (
-          <li
-            class="themes-menu-option px-2 py-1.5 cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm"
-            data-theme={theme.value}
-            role="menuitem"
-          >
-            {theme.label}
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</div>
-
-<style>
-  #themes-menu.open {
-    display: inline;
-    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  }
-
-  @keyframes scale-up-center {
-    from {
-      transform: scale(0.8);
-      opacity: 0;
-    }
-
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-</style>
+<button
+  transition:persist
+  id="theme-toggle-btn"
+  type="button"
+  class="relative ml-1 flex size-9 items-center justify-center rounded-full text-violet-800 transition hover:bg-violet-200/70 hover:text-violet-950 focus-visible:outline-none dark:text-violet-100 dark:hover:bg-violet-400/20 dark:hover:text-white"
+  aria-label="Cambiar a modo claro"
+  aria-pressed="true"
+  title="Cambiar a modo claro"
+>
+  <span class="sr-only">Cambiar tema</span>
+  <SunIcon id="theme-icon-light" class="theme-toggle-icon size-5 transition-all" />
+  <MoonIcon id="theme-icon-dark" class="theme-toggle-icon absolute size-5 transition-all" />
+</button>
 
 <script is:inline>
-  let remove = null
-  const matchMedia = window.matchMedia("(prefers-color-scheme: dark)")
-  const themesMenu = document.getElementById("themes-menu")
-
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined") {
-      return localStorage.getItem("theme") ?? "system"
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light"
+  const getTheme = () => {
+    const saved = typeof localStorage !== "undefined" ? localStorage.getItem("theme") : null
+    return saved === "light" ? "light" : "dark"
   }
 
-  const updateIcon = (themePreference) => {
-    document.querySelectorAll(".theme-toggle-icon").forEach((element) => {
-      element.style.scale = element.id === themePreference ? "1" : "0"
-    })
+  const applyTheme = (theme) => {
+    const isDark = theme === "dark"
+    document.documentElement.classList.toggle("dark", isDark)
+    document.documentElement.style.colorScheme = theme
+
+    const button = document.getElementById("theme-toggle-btn")
+    const sun = document.getElementById("theme-icon-light")
+    const moon = document.getElementById("theme-icon-dark")
+    if (button) {
+      button.setAttribute("aria-pressed", String(isDark))
+      button.setAttribute("aria-label", isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro")
+      button.setAttribute("title", isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro")
+    }
+    if (sun) sun.style.scale = isDark ? "1" : "0"
+    if (moon) moon.style.scale = isDark ? "0" : "1"
   }
 
-  const updateTheme = () => {
-    if (remove != null) {
-      remove()
-    }
-    matchMedia.addEventListener("change", updateTheme)
-    remove = () => {
-      matchMedia.removeEventListener("change", updateTheme)
-    }
+  applyTheme(getTheme())
 
-    const themePreference = getThemePreference()
-    const isDark =
-      themePreference === "dark" ||
-      (themePreference === "system" && matchMedia.matches)
-
-    updateIcon(themePreference)
-    document.documentElement.classList[isDark ? "add" : "remove"]("dark")
-  }
-
-  updateTheme()
-
-  const themeToggleButton = document.getElementById("theme-toggle-btn")
-
-  document.addEventListener("click", () => {
-    themesMenu.classList.remove("open")
-    themeToggleButton.setAttribute("aria-expanded", "false")
+  document.getElementById("theme-toggle-btn")?.addEventListener("click", () => {
+    const nextTheme = document.documentElement.classList.contains("dark") ? "light" : "dark"
+    localStorage.setItem("theme", nextTheme)
+    applyTheme(nextTheme)
   })
 
-  themeToggleButton.addEventListener("click", (e) => {
-    e.stopPropagation()
-    const isClosed = !themesMenu.classList.contains("open")
-    themesMenu.classList[isClosed ? "add" : "remove"]("open")
-    themeToggleButton.setAttribute("aria-expanded", String(isClosed))
-  })
-
-  document.querySelectorAll(".themes-menu-option").forEach((element) => {
-    element.addEventListener("click", () => {
-      localStorage.setItem("theme", element.dataset.theme)
-      updateTheme()
-    })
-  })
-
-  document.addEventListener('astro:after-swap', () => {
-    updateTheme();
-    window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
-  })
+  document.addEventListener("astro:after-swap", () => applyTheme(getTheme()))
 </script>
