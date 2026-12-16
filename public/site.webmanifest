@@ -1,0 +1,11 @@
+{
+  "name": "Portfolio de Adrián del Moral",
+  "short_name": "Adrián del Moral",
+  "description": "Desarrollador frontend junior especializado en Next.js y React en Valencia.",
+  "lang": "es-ES",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7ff",
+  "theme_color": "#ede9fe",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
