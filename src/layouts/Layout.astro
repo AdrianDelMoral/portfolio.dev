@@ -8,9 +8,72 @@ import { ViewTransitions } from "astro:transitions"
 interface Props {
   title: string
   description: string
+  image?: string
+  imageAlt?: string
+  noindex?: boolean
 }
 
-const { description, title } = Astro.props
+const {
+  description,
+  title,
+  image = "/og-adrian-del-moral.webp",
+  imageAlt = "Adrián del Moral, desarrollador frontend junior especializado en Next.js y React",
+  noindex = false,
+} = Astro.props
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const socialImageURL = new URL(image, Astro.site)
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://portfolio-adrian-del-moral.netlify.app/#website",
+      url: "https://portfolio-adrian-del-moral.netlify.app/",
+      name: "Portfolio de Adrián del Moral",
+      inLanguage: "es-ES",
+      publisher: { "@id": "https://portfolio-adrian-del-moral.netlify.app/#person" },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://portfolio-adrian-del-moral.netlify.app/#profile",
+      url: "https://portfolio-adrian-del-moral.netlify.app/",
+      name: title,
+      description,
+      inLanguage: "es-ES",
+      isPartOf: { "@id": "https://portfolio-adrian-del-moral.netlify.app/#website" },
+      mainEntity: { "@id": "https://portfolio-adrian-del-moral.netlify.app/#person" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://portfolio-adrian-del-moral.netlify.app/#person",
+      name: "Adrián del Moral Martín",
+      url: "https://portfolio-adrian-del-moral.netlify.app/",
+      image: "https://portfolio-adrian-del-moral.netlify.app/adrian.webp",
+      jobTitle: "Desarrollador frontend junior",
+      email: "mailto:adrian.delmoral.martin@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Valencia",
+        addressCountry: "ES",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/adriandelmoral",
+        "https://github.com/AdrianDelMoral",
+      ],
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS",
+        "Diseño responsive",
+        "Accesibilidad web",
+        "SEO",
+        "APIs REST",
+      ],
+    },
+  ],
+}
 ---
 
 <!doctype html>
@@ -18,26 +81,89 @@ const { description, title } = Astro.props
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Adrián del Moral Martín" />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f0ff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17102a" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/adrian.webp" fetchpriority="high" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Portfolio de Adrián del Moral" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="profile:first_name" content="Adrián" />
+    <meta property="profile:last_name" content="del Moral Martín" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <title>{title}</title>
     <ViewTransitions />
   </head>
 
   <body class="relative text-black dark:text-white">
-    <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
-      dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-    >
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="ambient-background" aria-hidden="true">
+      <span class="ambient-orb ambient-orb-one"></span>
+      <span class="ambient-orb ambient-orb-two"></span>
+      <span class="ambient-orb ambient-orb-three"></span>
     </div>
     <Header />
     <slot />
     <Footer />
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Volver arriba">↑</button>
+    <script>
+      const setupPageEnhancements = () => {
+        const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]")
+        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          revealItems.forEach((item) => item.classList.add("reveal-init"))
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("reveal-visible")
+                  observer.unobserve(entry.target)
+                }
+              })
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+          )
+          revealItems.forEach((item) => observer.observe(item))
+        }
+
+        const backToTop = document.querySelector<HTMLButtonElement>("#back-to-top")
+        const progress = document.querySelector<HTMLElement>("#scroll-progress")
+        const updateScrollUi = () => {
+          const scrollable = document.documentElement.scrollHeight - window.innerHeight
+          const ratio = scrollable > 0 ? window.scrollY / scrollable : 0
+          if (progress) progress.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`
+          backToTop?.classList.toggle("back-to-top-visible", window.scrollY > 700)
+        }
+        window.addEventListener("scroll", updateScrollUi, { passive: true })
+        updateScrollUi()
+        backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }))
+      }
+      document.addEventListener("astro:page-load", setupPageEnhancements)
+    </script>
     <style is:global>
       :root {
         color-scheme: light dark;
+        --pastel-violet: #c4b5fd;
+        --pastel-lavender: #ddd6fe;
+        --pastel-lilac: #e9d5ff;
+        --deep-violet: #6d28d9;
       }
 
       html {
@@ -46,70 +172,105 @@ const { description, title } = Astro.props
       }
 
       body {
-        color: rgba(17, 17, 17, 0.9);
+        background:
+          linear-gradient(180deg, #f3efff 0, #faf7ff 34rem, #fffdf9 100%);
+        color: rgb(30 20 48 / 0.94);
         display: flex;
         flex-direction: column;
         min-height: 100vh;
-        overscroll-behavior: none;
+        overflow-x: hidden;
       }
 
+      .skip-link {
+        position: fixed;
+        left: 1rem;
+        top: -5rem;
+        z-index: 100;
+        border-radius: 999px;
+        background: #4c1d95;
+        color: white;
+        padding: 0.65rem 1rem;
+        font-weight: 700;
+        transition: top 180ms ease;
+      }
+      .skip-link:focus { top: 1rem; }
+
+      .ambient-background {
+        pointer-events: none;
+        position: absolute;
+        inset: 0 0 auto;
+        height: 58rem;
+        overflow: hidden;
+        z-index: -2;
+        background: radial-gradient(circle at 82% 8%, rgb(221 214 254 / 0.55), transparent 24rem);
+        mask-image: linear-gradient(to bottom, black, transparent);
+      }
+      .ambient-orb { display: none;
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(8px);
+        opacity: 0.72;
+        animation: float-orb 14s ease-in-out infinite alternate;
+      }
+      .ambient-orb-one { width: 24rem; height: 24rem; left: -8rem; top: -8rem; background: rgb(196 181 253 / 0.55); }
+      .ambient-orb-two { width: 20rem; height: 20rem; right: -6rem; top: 4rem; background: rgb(233 213 255 / 0.65); animation-delay: -5s; }
+      .ambient-orb-three { width: 13rem; height: 13rem; left: 48%; top: 22rem; background: rgb(245 208 254 / 0.5); animation-delay: -9s; }
+      @keyframes float-orb {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(2rem, 1.5rem, 0) scale(1.08); }
+      }
+
+      .reveal-init {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 550ms ease, transform 550ms ease;
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+      .reveal-visible { opacity: 1; transform: translateY(0); }
+
+      .back-to-top {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 40;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 999px;
+        border: 1px solid rgb(167 139 250 / 0.55);
+        background: rgb(237 233 254 / 0.92);
+        color: #5b21b6;
+        box-shadow: 0 16px 35px rgb(109 40 217 / 0.2);
+        font-size: 1.25rem;
+        font-weight: 800;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(12px);
+        transition: 220ms ease;
+      }
+      .back-to-top-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .back-to-top:hover { background: #ddd6fe; transform: translateY(-2px); }
+
+      ::selection { background: rgb(196 181 253 / 0.75); color: #2e1065; }
+      :focus-visible { outline: 3px solid rgb(124 58 237 / 0.72); outline-offset: 3px; }
+
       @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       }
 
       @media (prefers-color-scheme: dark) {
         body {
-          color: rgba(255, 255, 255, 0.9);
+          background:
+            linear-gradient(180deg, #21153d 0, #17102a 36rem, #130d24 100%);
+          color: rgb(255 255 255 / 0.94);
         }
       }
-
-      #header-nav {
-        animation: blur linear both 0.5s;
-        animation-timeline: scroll();
-        animation-range: 0 500px;
+      .dark body {
+        background:
+          linear-gradient(180deg, #21153d 0, #17102a 36rem, #130d24 100%);
       }
-
-      @keyframes blur {
-        to {
-          backdrop-filter: blur(20px);
-          border-width: 1px;
-          border-color: rgba(0, 0, 0);
-          padding: 0.25rem 0.75rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          background-color: rgb(229, 229, 229);
-          border-radius: 9999px;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        @keyframes blur {
-          from {
-            border: 0px;
-          }
-          to {
-            box-shadow:
-              0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-              0px 0px 0 1px rgba(0, 0, 0, 0.3);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            border-width: 1px;
-            border-color: rgba(0, 0, 0);
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 9999px;
-          }
-        }
-      }
+      .dark .ambient-background { background: radial-gradient(circle at 82% 8%, rgb(109 40 217 / 0.22), transparent 24rem); }
+      .dark .back-to-top { background: rgb(76 29 149 / 0.92); color: #ede9fe; }
     </style>
   </body>
 </html>
