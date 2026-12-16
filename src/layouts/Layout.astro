@@ -181,7 +181,7 @@ const structuredData = {
 
       body {
         background:
-          linear-gradient(180deg, #f3efff 0, #faf7ff 34rem, #fffdf9 100%);
+          linear-gradient(180deg, #e9e1ff 0, #f4efff 34rem, #fbf8ff 100%);
         color: rgb(30 20 48 / 0.94);
         display: flex;
         flex-direction: column;
@@ -266,6 +266,11 @@ const structuredData = {
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       }
 
+      html:not(.dark) { color-scheme: light; }
+      html:not(.dark) body {
+        background: linear-gradient(180deg, #e9e1ff 0, #f4efff 34rem, #fbf8ff 100%);
+        color: rgb(30 20 48 / 0.94);
+      }
       .dark body {
         background:
           linear-gradient(180deg, #21153d 0, #17102a 36rem, #130d24 100%);
