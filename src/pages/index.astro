@@ -9,24 +9,25 @@ import ProfileCheck from "@/components/icons/ProfileCheck.astro"
 import Projects from "@/components/Projects.astro"
 import SectionContainer from "@/components/SectionContainer.astro"
 import Hero from "@/components/Hero.astro"
+import Skills from "@/components/Skills.astro"
+import Contact from "@/components/Contact.astro"
+import MailIcon from "@/components/icons/Mail.astro"
 import TitleSection from "@/components/TitleSection.astro"
 ---
 
 <Layout
-  title="Porfolio de Adrián - Desarrollador y Programador Web con 7 meses de experiencia"
-  description="Contrata a Adrián para crear tu aplicación web. Desarrollador Web. Especializado en crear aplicaciones únicas."
+  title="Adrián del Moral | Frontend Junior Next.js y React en Valencia"
+  description="Adrián del Moral, desarrollador frontend junior en Valencia especializado en Next.js, React, TypeScript y Tailwind CSS. Interfaces responsive, accesibles y con buen SEO. Disponible presencial, híbrido o remoto en España."
 >
-  <main class="px-4">
-    <SectionContainer class="py-16 md:py-36">
-      <Hero>
-      </slot>
-    </Hero>
+  <main id="contenido" class="px-4">
+    <SectionContainer class="pb-20 pt-28 md:pb-32 md:pt-36">
+      <Hero />
     </SectionContainer>
-    <div class="space-y-24">
+    <div class="space-y-24 pb-8">
     <SectionContainer id="experiencia">
       <TitleSection>
         <Briefcase class="size-8" />
-        Experiencia laboral
+        Dónde he trabajado
       </TitleSection>
       <Experience />
     </SectionContainer>
@@ -34,17 +35,33 @@ import TitleSection from "@/components/TitleSection.astro"
     <SectionContainer id="proyectos">
       <TitleSection>
         <CodeIcon class="size-7" />
-        Proyectos
+        Proyectos que he construido
       </TitleSection>
       <Projects />
+    </SectionContainer>
+
+    <SectionContainer id="habilidades">
+      <TitleSection>
+        <CodeIcon class="size-7" />
+        Con qué trabajo
+      </TitleSection>
+      <Skills />
     </SectionContainer>
 
     <SectionContainer id="sobre-mi">
       <TitleSection>
         <ProfileCheck class="size-8" />
-        Sobre mí
+        Un poco sobre mí
       </TitleSection>
       <AboutMe />
+    </SectionContainer>
+
+    <SectionContainer id="contacto">
+      <TitleSection>
+        <MailIcon class="size-7" />
+        Contacto
+      </TitleSection>
+      <Contact />
     </SectionContainer>
   </div>
   </main>
