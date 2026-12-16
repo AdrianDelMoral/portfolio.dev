@@ -3,7 +3,11 @@ import SunIcon from "./icons/Sun.astro"
 import MoonIcon from "./icons/Moon.astro"
 import SystemIcon from "./icons/System.astro"
 
-const THEMES = ["Light", "Dark", "System"]
+const THEMES = [
+  { value: "light", label: "Claro" },
+  { value: "dark", label: "Oscuro" },
+  { value: "system", label: "Sistema" },
+]
 ---
 
 <div class="relative ml-1 mr-1">
@@ -11,6 +15,9 @@ const THEMES = ["Light", "Dark", "System"]
     transition:persist
     id="theme-toggle-btn"
     class="appearance-none border-none flex hover:scale-125 transition"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-label="Elige el tema"
   >
     <span class="sr-only">Elige el tema</span>
     <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
@@ -31,8 +38,12 @@ const THEMES = ["Light", "Dark", "System"]
     <ul>
       {
         THEMES.map((theme) => (
-          <li class="themes-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
-            {theme}
+          <li
+            class="themes-menu-option px-2 py-1.5 cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm"
+            data-theme={theme.value}
+            role="menuitem"
+          >
+            {theme.label}
           </li>
         ))
       }
@@ -100,17 +111,23 @@ const THEMES = ["Light", "Dark", "System"]
 
   updateTheme()
 
-  document.addEventListener("click", () => themesMenu.classList.remove("open"))
+  const themeToggleButton = document.getElementById("theme-toggle-btn")
 
-  document.getElementById("theme-toggle-btn").addEventListener("click", (e) => {
+  document.addEventListener("click", () => {
+    themesMenu.classList.remove("open")
+    themeToggleButton.setAttribute("aria-expanded", "false")
+  })
+
+  themeToggleButton.addEventListener("click", (e) => {
     e.stopPropagation()
     const isClosed = !themesMenu.classList.contains("open")
     themesMenu.classList[isClosed ? "add" : "remove"]("open")
+    themeToggleButton.setAttribute("aria-expanded", String(isClosed))
   })
 
   document.querySelectorAll(".themes-menu-option").forEach((element) => {
-    element.addEventListener("click", (e) => {
-      localStorage.setItem("theme", e.target.innerText.toLowerCase().trim())
+    element.addEventListener("click", () => {
+      localStorage.setItem("theme", element.dataset.theme)
       updateTheme()
     })
   })

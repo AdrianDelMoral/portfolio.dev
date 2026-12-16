@@ -2,165 +2,149 @@
 import GitHub from "./icons/GitHub.astro"
 import TailwindCSS from "./icons/Tailwind.astro"
 import Css from "./icons/Css.astro"
-import Html from "./icons/Html.astro"
-import Angular from "./icons/Angular.astro"
-import Node from "./icons/Node.astro"
 import TypeScript from "./icons/TypeScript.astro"
-import JavaScript from "./icons/JavaScript.astro"
 import React from "./icons/React.astro"
 import Link from "./icons/Link.astro"
 import LinkButton from "./LinkButton.astro"
 
 const TAGS = {
-  JAVASCRIPT: {
-    name: "JavaScript",
-    class: "bg-[#565900] text-white",
-    icon: JavaScript,
-  },
   TYPESCRIPT: {
     name: "TypeScript",
-    class: "bg-[#000459] text-white",
+    class: "bg-violet-700 text-white",
     icon: TypeScript,
   },
   TAILWIND: {
     name: "Tailwind CSS",
-    class: "bg-[#003159] text-white",
+    class: "bg-purple-500 text-white",
     icon: TailwindCSS,
   },
   CSS: {
     name: "CSS",
-    class: "bg-[#005956] text-white",
+    class: "bg-fuchsia-500 text-white",
     icon: Css,
   },
-  HTML: {
-    name: "HTML",
-    class: "bg-[#593700] text-white",
-    icon: Html,
-  },
-  ANGULAR: {
-    name: "ANGULAR",
-    class: "bg-[#590000] text-white",
-    icon: Angular,
-  },
-  NODEJS: {
-    name: "NODEJS",
-    class: "bg-[#355900] text-white",
-    icon: Node,
-  },
   REACT: {
-    name: "REACT",
-    class: "bg-[#001F59] text-white",
+    name: "React",
+    class: "bg-violet-500 text-white",
     icon: React,
   },
+  API_REST: {
+    name: "API REST",
+    class: "bg-purple-700 text-white",
+    icon: Link,
+  },
 }
+
 const PROJECTS = [
   {
-    title: "Calculadora de Propinas",
+    title: "One Percent App",
     description:
-      "Proyecto poniendo en práctica sobre localStorage, Buenas prácticas TypeScript + React y Tailwind",
-    link: "https://tips-calculator-admm.netlify.app/",
-    github: "https://github.com/AdrianDelMoral/calculadora_propinas_reactTS",
-    image: "/projects/TipsCalculator.webp",
-    tags: [TAGS.TAILWIND, TAGS.REACT, TAGS.TYPESCRIPT, TAGS.CSS],
+      "Una landing para un entrenador personal que necesitaba explicar qué ofrecía sin rodeos y facilitar que le escribieran. La hice con React, TypeScript y Tailwind CSS, pensando primero en cómo se vería en el móvil.",
+    link: "https://onepercentapp.netlify.app/",
+    github: "https://github.com/AdrianDelMoral/onepercent_landing_page",
+    image: "/projects/onePercentApp.webp",
+    imageAlt: "Captura de la landing page One Percent App",
+    tags: [TAGS.REACT, TAGS.TYPESCRIPT, TAGS.TAILWIND],
   },
   {
-    title: "GuitarLA",
+    title: "CryptoApp",
     description:
-      "Proyecto poniendo en práctica lo aprendido sobre Almacenamiento en LocalStorage, TypeScript + React y Buenas Prácticas",
-    link: "https://guitarla-admm-typescript.netlify.app/",
-    github: "https://github.com/AdrianDelMoral/guitarla_ts",
-    image: "/projects/GuitarLaTs.webp",
-    tags: [TAGS.TAILWIND, TAGS.TYPESCRIPT, TAGS.REACT],
+      "La hice para practicar el consumo de una API REST: eliges la moneda de referencia y ves el precio de varias criptomonedas sin tener que recargar la página.",
+    link: "https://cotizar-criptos-admm.netlify.app/",
+    github: "https://github.com/AdrianDelMoral/criptos_react",
+    image: "/projects/CryptoApp.webp",
+    imageAlt: "Captura de CryptoApp con cotizaciones de criptomonedas",
+    tags: [TAGS.REACT, TAGS.TAILWIND, TAGS.API_REST],
   },
   {
     title: "Calorie Tracker",
     description:
-      "Proyecto realizado para seguir el proceso de Cantidad de Calorias quemadas VS Cantidad de Calorias Consumidas",
+      "Una app pequeña para apuntar calorías consumidas y quemadas y ver el balance del día. Me sirvió para practicar estado en React y tipado con TypeScript.",
     link: "https://calorie-tracker-admm.netlify.app/",
-    github: "https://github.com/AdrianDelMoral/calorie-tracker/blob/main/README.md",
+    github: "https://github.com/AdrianDelMoral/calorie-tracker",
     image: "/projects/CalorieTracker.webp",
-    tags: [TAGS.TAILWIND, TAGS.TYPESCRIPT, TAGS.REACT],
+    imageAlt: "Captura de Calorie Tracker",
+    tags: [TAGS.REACT, TAGS.TYPESCRIPT, TAGS.TAILWIND],
   },
   {
-    title: "One Percent App",
+    title: "GuitarLA",
     description:
-      "Proyecto realizado en Typescript y React en base a la página de un conocido que es entrenador personal y mejorar su Landing Page y marca personal",
-    link: "https://onepercentapp.netlify.app/",
-    github: "https://github.com/AdrianDelMoral/onepercent_landing_page",
-    image: "/projects/onePercentApp.webp",
-    tags: [TAGS.TAILWIND, TAGS.REACT, TAGS.TYPESCRIPT],
+      "Una tienda de guitarras con carrito guardado en localStorage. Aquí practiqué componentes reutilizables y cómo mantener el estado sin que el código se volviera un lío.",
+    link: "https://guitarla-admm-typescript.netlify.app/",
+    github: "https://github.com/AdrianDelMoral/guitarla_ts",
+    image: "/projects/GuitarLaTs.webp",
+    imageAlt: "Captura de la tienda GuitarLA",
+    tags: [TAGS.REACT, TAGS.TYPESCRIPT, TAGS.TAILWIND],
   },
   {
-    title: "CryptoApp - Aplicación para cotizar las criptomonedas al momento",
+    title: "Calculadora de propinas",
     description:
-      "Aplicación que nos muestra en el momento que decidamos, las criptomonedas y indicandonos la moneda que le indiquemos",
-    link: "https://cotizar-criptos-admm.netlify.app/",
-    github: "https://github.com/AdrianDelMoral/criptos_react",
-    image: "/projects/CryptoApp.webp",
-    tags: [TAGS.TAILWIND, TAGS.REACT],
-  },
-  {
-    title: "Angular Login / Register",
-    description:
-      "Prueba técnica realizada en Angular y Node con validaciónes tanto en Frontend y Backend con Node y Angular",
-    link: "https://usersapp-quasar.netlify.app/",
-    github: "https://github.com/AdrianDelMoral/angular-auth",
-    image: "/projects/LoginRegister.webp",
-    tags: [TAGS.CSS, TAGS.HTML, TAGS.ANGULAR, TAGS.NODEJS],
+      "Calculadora de propinas hecha con React y TypeScript. Guarda el último cálculo en localStorage y está pensada para usarse rápido desde el móvil.",
+    link: "https://tips-calculator-admm.netlify.app/",
+    github: "https://github.com/AdrianDelMoral/calculadora_propinas_reactTS",
+    image: "/projects/TipsCalculator.webp",
+    imageAlt: "Captura de la calculadora de propinas",
+    tags: [TAGS.REACT, TAGS.TYPESCRIPT, TAGS.TAILWIND, TAGS.CSS],
   },
 ]
 ---
 
-<div class="flex flex-col gap-y-16">
+<div class="grid gap-6 lg:grid-cols-2">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github }) => (
-    <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-  <div class="w-full md:w-1/2">
-    <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
-      <img alt="Recién llegado vs 5 años en Nueva Zelanda" class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105" loading="lazy" src={image} />
-    </div>
-  </div>
+    PROJECTS.map(({ image, imageAlt, title, description, tags, link, github }, index) => (
+      <article data-project-card data-tags={tags.map((tag) => tag.name).join("|")} data-reveal style={`--reveal-delay: ${(index % 2) * 90}ms`} class:list={["group flex flex-col gap-6 border-t border-violet-300/60 pt-6 transition duration-300 dark:border-violet-300/20", index === 0 && "lg:col-span-2 lg:flex-row lg:gap-10"]}>
+        <div class:list={["w-full", index === 0 && "lg:w-1/2"]}>
+          <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform overflow-clip rounded-2xl border border-violet-300/60 bg-violet-100 dark:border-violet-300/20">
+            <img
+              alt={imageAlt}
+              class="aspect-video object-cover object-top w-full transition duration-500 group-hover:scale-[1.025]"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="450"
+              src={image}
+            />
+          </div>
+        </div>
 
-  <div class="w-full md:w-1/2 md:max-w-lg">
-    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-      {title}
-    </h3>
-    <div class="flex flex-wrap mt-2">
-      <ul class="flex flex-row mb-2 gap-x-2">
-          {tags.map((tag) => (
-            <li>
-              <span
-                class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
-              >
-                <tag.icon class="size-4" />
-                {tag.name}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div class:list={["w-full", index === 0 && "lg:w-1/2 lg:max-w-lg"]}>
+          <p class="text-sm font-semibold text-violet-700 dark:text-violet-300">
+            {index === 0 ? "Proyecto para un cliente" : index === 1 ? "Práctica con una API" : "Proyecto personal"}
+          </p>
+          <h3 class="mt-2 text-2xl font-bold text-gray-800 dark:text-gray-100">
+            {title}
+          </h3>
 
-      <div class="mt-2 text-gray-700 dark:text-gray-400">{description}</div>
-      <footer class="flex items-end justify-start mt-4 gap-x-4">
-          {github && (
-            <LinkButton href={github}>
-              <GitHub class="size-6" />
-              Code
-              
-            </LinkButton>
-          )}
-          {link && (
-            <LinkButton href={link}>
-              <Link class="size-4" />
-              Preview
-            </LinkButton>
-          )}
-        </footer>
-    </div>
-  </div>
-</article>
+          <ul class="flex flex-wrap mt-2 mb-2 gap-2" aria-label={`Tecnologías usadas en ${title}`}>
+            {tags.map((tag) => (
+              <li>
+                <span class="flex gap-x-1.5 rounded-full bg-violet-100 px-2.5 py-1 text-xs font-semibold text-violet-900 dark:bg-violet-400/15 dark:text-violet-100">
+                  <tag.icon class="size-4" aria-hidden="true" />
+                  {tag.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-2 text-gray-700 dark:text-gray-400">{description}</p>
+
+          <footer class="flex items-end justify-start mt-4 gap-x-4">
+            {github && (
+              <LinkButton href={github} aria-label={`Ver el código de ${title} en GitHub`}>
+                <GitHub class="size-6" aria-hidden="true" />
+                Código
+              </LinkButton>
+            )}
+            {link && (
+              <LinkButton href={link} aria-label={`Ver la demo de ${title}`}>
+                <Link class="size-4" aria-hidden="true" />
+                Demo
+              </LinkButton>
+            )}
+          </footer>
+        </div>
+      </article>
     ))
   }
 </div>
-
-
 

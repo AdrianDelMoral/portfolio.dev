@@ -1,54 +1,88 @@
 ---
-const personalImageAlt = "Adrián Del Moral";
-import Badge from "@/components/Badge.astro";
-import LinkedInIcon from "@/components/icons/LinkedIn.astro";
-import MailIcon from "@/components/icons/Mail.astro";
-import SocialPill from "@/components/SocialPill.astro";
-import GitHubIcon from "@/components/icons/GitHub.astro";
+const personalImageAlt = "Foto de Adrián del Moral"
+import LinkedInIcon from "@/components/icons/LinkedIn.astro"
+import GitHubIcon from "@/components/icons/GitHub.astro"
+import MailIcon from "@/components/icons/Mail.astro"
 ---
 
-<div class="max-w-xl">
-  <div class="flex gap-4 mb-4">
-    <img
-      class="rounded-full shadow-lg size-16"
-      src="/adrian.webp"
-      alt={personalImageAlt}
-    />
-    <a
-      href="https://linkedin.com/in/adriandelmoral"
-      target="_blank"
-      rel="noopener"
-      class="flex items-center transition md:justify-center md:hover:scale-105"
-    >
-      <Badge>Disponible para trabajar</Badge>
-    </a>
+<div class="relative grid items-center gap-14 md:grid-cols-[1.08fr_0.92fr] md:gap-10">
+  <div>
+    <p class="flex items-center gap-2 text-sm font-semibold text-violet-800 dark:text-violet-200">
+      <span class="size-2 rounded-full bg-violet-500" aria-hidden="true"></span>
+      Adrián del Moral · Valencia
+      <span class="font-normal text-gray-500 dark:text-violet-200/60">/ busco equipo junior</span>
+    </p>
+
+    <h1 class="mt-7 max-w-3xl text-[2.85rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#24143f] sm:text-6xl dark:text-white">
+      Hago webs con
+      <span class="hero-underline">Next.js</span> y React,
+      <span class="font-serif font-medium italic tracking-[-0.02em] text-violet-700 dark:text-violet-300">sin complicarlas.</span>
+    </h1>
+
+    <p class="mt-7 max-w-2xl text-lg leading-8 text-gray-700 sm:text-xl dark:text-violet-100/80">
+      Soy desarrollador frontend junior. Me gusta que una página se entienda a la
+      primera: texto claro, botones donde esperas encontrarlos y que no tengas que
+      pelearte con ella desde el móvil. Trabajo con TypeScript, Tailwind CSS y APIs REST,
+      cuidando la accesibilidad y el SEO.
+    </p>
+
+    <div class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-4">
+      <a href="#proyectos" class="inline-flex items-center gap-2 rounded-full bg-violet-700 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-800 focus-visible:outline-none dark:bg-violet-300 dark:text-violet-950 dark:hover:bg-violet-200">
+        Ver proyectos <span aria-hidden="true">↓</span>
+      </a>
+      <a href="/cv-adrian-del-moral.pdf" class="font-semibold text-violet-800 underline decoration-violet-300 decoration-2 underline-offset-4 transition hover:text-violet-950 hover:decoration-violet-500 dark:text-violet-200 dark:hover:text-white">
+        Descargar CV
+      </a>
+    </div>
+
+    <nav class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-gray-600 dark:text-violet-100/70" aria-label="Perfiles y contacto">
+      <a class="inline-flex items-center gap-1.5 transition hover:text-violet-800 dark:hover:text-white" href="https://www.linkedin.com/in/adriandelmoral" target="_blank" rel="noopener noreferrer">
+        <LinkedInIcon class="size-4" /> LinkedIn <span aria-hidden="true">↗</span>
+      </a>
+      <a class="inline-flex items-center gap-1.5 transition hover:text-violet-800 dark:hover:text-white" href="https://github.com/AdrianDelMoral" target="_blank" rel="noopener noreferrer">
+        <GitHubIcon class="size-4" /> GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <a class="inline-flex items-center gap-1.5 transition hover:text-violet-800 dark:hover:text-white" href="mailto:adrian.delmoral.martin@gmail.com">
+        <MailIcon class="size-4" /> Escríbeme
+      </a>
+    </nav>
+
+    <p class="mt-12 border-t border-violet-300/60 pt-5 text-sm leading-6 text-gray-600 dark:border-violet-300/20 dark:text-violet-100/65">
+      <strong class="font-semibold text-gray-900 dark:text-white">1 año de experiencia</strong>
+      <span aria-hidden="true"> · </span> Valencia, híbrido o remoto en España
+      <span aria-hidden="true"> · </span> Inglés B1
+      <span aria-hidden="true"> · </span> Valenciano
+    </p>
   </div>
-  <h1
-    class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-  >
-    Hey, soy Adrián
-  </h1>
-  <p
-    class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-red-500 [&>strong]:font-semibold dark:text-gray-300"
-  >
-    1 año de Experiencia. <strong>Programador Web Frontend</strong> de <strong
-      >Valencia, España</strong
-    > 🇪🇸. Especializado en el desarrollo de Aplicaciones Web Únicas.
-  </p>
-  <nav class="flex flex-wrap gap-4 mt-8">
-    <SocialPill href="https://www.linkedin.com/in/adriandelmoral">
-      <LinkedInIcon class="size-4" />
-      LinkedIn
-    </SocialPill>
 
-    <SocialPill href="https://github.com/AdrianDelMoral">
-      <GitHubIcon class="size-4" />
-      Github
-    </SocialPill>
-
-    <SocialPill href="mailto:adrian.delmoral.martin@gmail.com">
-      <MailIcon class="size-4" />
-      Contáctame
-    </SocialPill>
-  </nav>
+  <figure class="relative mx-auto w-full max-w-[23rem] rotate-[1.2deg] md:justify-self-end">
+    <div class="absolute -inset-0 translate-x-4 translate-y-4 rounded-[1.6rem] bg-violet-300/80 dark:bg-violet-400/25" aria-hidden="true"></div>
+    <div class="relative overflow-hidden rounded-[1.6rem] border border-violet-300/70 bg-[#fffdf8] p-3 pb-5 shadow-[0_24px_55px_rgba(76,29,149,0.16)] dark:border-violet-300/25 dark:bg-[#241743]">
+      <img
+        class="aspect-[4/4.35] w-full rounded-[1.15rem] object-cover"
+        src="/adrian.webp"
+        alt={personalImageAlt}
+        width="640"
+        height="640"
+        fetchpriority="high"
+      />
+      <figcaption class="flex items-end justify-between gap-4 px-2 pt-4">
+        <span>
+          <span class="block font-serif text-xl italic text-[#2e1a52] dark:text-white">Adrián, en Valencia</span>
+          <span class="mt-1 block text-sm text-gray-600 dark:text-violet-100/65">Frontend junior · Next.js y React</span>
+        </span>
+        <span class="-rotate-3 rounded-md bg-violet-200 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wide text-violet-900 dark:bg-violet-300 dark:text-violet-950">Hola</span>
+      </figcaption>
+    </div>
+  </figure>
 </div>
+
+<style>
+  .hero-underline {
+    background-image: linear-gradient(transparent 72%, rgb(221 214 254) 72%, rgb(221 214 254) 94%, transparent 94%);
+    padding-inline: 0.04em;
+  }
+  :global(.dark) .hero-underline {
+    background-image: linear-gradient(transparent 72%, rgb(109 40 217 / 0.65) 72%, rgb(109 40 217 / 0.65) 94%, transparent 94%);
+  }
+</style>

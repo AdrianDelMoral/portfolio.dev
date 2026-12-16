@@ -1,0 +1,46 @@
+---
+import LinkedInIcon from "@/components/icons/LinkedIn.astro"
+import GitHubIcon from "@/components/icons/GitHub.astro"
+---
+
+<div data-reveal class="grid gap-10 border-t border-violet-300/60 pt-10 dark:border-violet-300/20 md:grid-cols-[1.1fr_0.9fr]">
+  <div>
+    <h3 class="max-w-xl text-4xl font-extrabold leading-tight tracking-[-0.03em] text-[#24143f] dark:text-white">
+      ¿Tienes un hueco para un frontend junior?
+    </h3>
+    <p class="mt-5 max-w-xl text-lg leading-8 text-gray-700 dark:text-violet-100/75">
+      Puedo trabajar presencial o híbrido en Valencia, o en remoto desde España.
+      Si crees que puedo encajar en tu equipo, escríbeme y hablamos sin compromiso.
+    </p>
+  </div>
+  <div class="md:pt-2">
+    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Correo</p>
+    <a class="mt-2 inline-block break-all text-xl font-bold text-violet-900 underline decoration-violet-300 decoration-2 underline-offset-4 transition hover:decoration-violet-600 dark:text-white" href="mailto:adrian.delmoral.martin@gmail.com">
+      adrian.delmoral.martin@gmail.com
+    </a>
+    <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <button id="copy-email" type="button" class="text-sm font-semibold text-violet-800 underline decoration-violet-300 underline-offset-4 transition hover:text-violet-950 dark:text-violet-200 dark:hover:text-white">Copiar correo</button>
+      <a href="/cv-adrian-del-moral.pdf" class="text-sm font-semibold text-violet-800 underline decoration-violet-300 underline-offset-4 transition hover:text-violet-950 dark:text-violet-200 dark:hover:text-white">Descargar CV</a>
+    </div>
+    <p id="copy-email-status" class="mt-2 min-h-5 text-sm text-violet-700 dark:text-violet-200" aria-live="polite"></p>
+    <nav class="mt-7 flex gap-5 text-sm font-medium text-gray-600 dark:text-violet-100/70" aria-label="Perfiles profesionales">
+      <a class="inline-flex items-center gap-1.5 transition hover:text-violet-900 dark:hover:text-white" href="https://www.linkedin.com/in/adriandelmoral" target="_blank" rel="noopener noreferrer"><LinkedInIcon class="size-4" /> LinkedIn ↗</a>
+      <a class="inline-flex items-center gap-1.5 transition hover:text-violet-900 dark:hover:text-white" href="https://github.com/AdrianDelMoral" target="_blank" rel="noopener noreferrer"><GitHubIcon class="size-4" /> GitHub ↗</a>
+    </nav>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const button = document.querySelector<HTMLButtonElement>("#copy-email")
+    const status = document.querySelector<HTMLElement>("#copy-email-status")
+    button?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("adrian.delmoral.martin@gmail.com")
+        if (status) status.textContent = "Copiado."
+      } catch {
+        if (status) status.textContent = "No se pudo copiar; el correo está justo encima."
+      }
+    })
+  })
+</script>

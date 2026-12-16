@@ -1,25 +1,34 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro"
+
 const EXPERIENCE = [
   {
-    date: "Actualmente...",
-    title: "Formandome de Forma Autodidácta / Trabajando",
-    description:
-      "Actualmente estoy formandome en mi tiempo libre de forma autodidácta, viendo cursos de udemy, youtube... etc y haciendo pequeños proyectos de las tecnologías que más me interesan. Además de trabajando en una empresa y mi trabajo está relacionado con las tecnologías actuales.",
-  },
-  {
     date: "Agosto 2025 - Septiembre 2025",
-    title: "Full Stack Developer",
+    title: "Desarrollador Frontend",
     company: "Solution Global Hub",
     description:
-      "Desarrollo de aplicaciones web modernas utilizando NextJS y TypeScript, implementando interfaces responsivas con Tailwind CSS. Gestión de proyectos mediante GitHub y creación de soluciones frontend eficientes con estándares actuales de JavaScript, HTML5 y CSS3.",
+      "Durante un mes fui el único programador del equipo, en una excedencia de Marktel. Hice páginas y landing pages con Next.js, React, TypeScript y Tailwind CSS, y tuve que organizarme yo solo de principio a fin.",
   },
   {
     date: "Marzo 2023 - Septiembre 2023",
-    title: "Frontend Developer",
-    company: "Sr.Jingles",
+    title: "Desarrollador Web Frontend",
+    company: "Sr. Jingles",
     description:
-      "Programador web Frontend para proyectos de la empresa Sr.Jingles, trabajando con distintos lenguajes de programación, tales como Tailwind, JavaScript, Laravel, Html5 y CSS3. Además de con las plantillas de Laravel Blade.",
+      "Trabajé en aplicaciones web con Tailwind CSS, JavaScript, Laravel y Blade. Creé componentes reutilizables, toqué bases de datos SQL y aprendí a moverme con Docker en un proyecto real.",
+  },
+  {
+    date: "Diciembre 2023 - Actualidad",
+    title: "Técnico de Soporte N1",
+    company: "Marktel",
+    description:
+      "Resuelvo incidencias y hablo cada día con clientes que no siempre saben explicar qué les falla. También trabajo con bases de datos y coordino casos con desarrollo y soporte. Me ha enseñado a escuchar antes de tocar nada y a explicar lo técnico sin tecnicismos.",
+  },
+  {
+    date: "Marzo 2022 - Junio 2022",
+    title: "Desarrollador Web en prácticas",
+    company: "Digital Value",
+    description:
+      "Mantuve portales municipales con Drupal y WordPress e hice pequeños cambios para que algunas páginas se entendieran mejor.",
   },
 ]
 ---
@@ -27,7 +36,7 @@ const EXPERIENCE = [
 <ol class="relative mt-16">
   {
     EXPERIENCE.map((experience) => (
-      <li class="">
+      <li data-reveal>
         <ExperienceItem {...experience} />
       </li>
     ))
