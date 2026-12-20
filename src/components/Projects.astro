@@ -37,6 +37,16 @@ const TAGS = {
 
 const PROJECTS = [
   {
+    title: "TicketLab",
+    description:
+      "Un gestor de incidencias de soporte que une lo que hago cada día en soporte N1 con el desarrollo web. Tiene roles de cliente, técnico y admin, dashboard, búsqueda, filtros, comentarios y tests. Hecho con Next.js, React, TypeScript y Tailwind CSS v4, desplegado en Vercel.",
+    link: "https://ticketlab-lac.vercel.app/",
+    github: "https://github.com/AdrianDelMoral/ticketlab",
+    image: "/projects/ticketlab.webp",
+    imageAlt: "Captura del dashboard de TicketLab con métricas e incidencias",
+    tags: [TAGS.REACT, TAGS.TYPESCRIPT, TAGS.TAILWIND],
+  },
+  {
     title: "One Percent App",
     description:
       "Una landing para un entrenador personal que necesitaba explicar qué ofrecía sin rodeos y facilitar que le escribieran. La hice con React, TypeScript y Tailwind CSS, pensando primero en cómo se vería en el móvil.",
@@ -109,7 +119,7 @@ const PROJECTS = [
 
         <div class:list={["w-full", index === 0 && "lg:w-1/2 lg:max-w-lg"]}>
           <p class="text-sm font-semibold text-violet-700 dark:text-violet-300">
-            {index === 0 ? "Proyecto para un cliente" : index === 1 ? "Práctica con una API" : "Proyecto personal"}
+            {index === 0 ? "Proyecto principal" : index === 1 ? "Proyecto para un cliente" : index === 2 ? "Práctica con una API" : "Proyecto personal"}
           </p>
           <h3 class="mt-2 text-2xl font-bold text-gray-800 dark:text-gray-100">
             {title}
